@@ -6,7 +6,7 @@ export function notFoundHandler(req, res, next) {
 }
 
 export function errorHandler(error, req, res, next) {
-  const statusCode = error.statusCode || 500;
+  const statusCode = error.statusCode || error.status || 500;
 
   if (process.env.NODE_ENV !== "production") {
     console.error(error);
