@@ -6,6 +6,7 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY));
   const [isSessionLoading, setIsSessionLoading] = useState(true);
   const [sessionError, setSessionError] = useState("");
 
@@ -13,18 +14,22 @@ export function AuthProvider({ children }) {
     let isActive = true;
 
     async function restoreSession() {
-      const token = sessionStorage.getItem(TOKEN_KEY);
-      if (!token) {
+      const storedToken = sessionStorage.getItem(TOKEN_KEY);
+      if (!storedToken) {
         if (isActive) setIsSessionLoading(false);
         return;
       }
 
       try {
-        const response = await getCurrentUser(token);
-        if (isActive) setUser(response.data.user);
+        const response = await getCurrentUser(storedToken);
+        if (isActive) {
+          setToken(storedToken);
+          setUser(response.data.user);
+        }
       } catch (error) {
         sessionStorage.removeItem(TOKEN_KEY);
         if (isActive) {
+          setToken(null);
           setUser(null);
           setSessionError(
             error.status === 401
@@ -51,17 +56,20 @@ export function AuthProvider({ children }) {
 
     try {
       sessionStorage.setItem(TOKEN_KEY, token);
+      setToken(token);
       const currentUserResponse = await getCurrentUser(token);
       setUser(currentUserResponse.data.user);
       return currentUserResponse.data.user;
     } catch (error) {
       sessionStorage.removeItem(TOKEN_KEY);
+      setToken(null);
       throw error;
     }
   }
 
   function logout() {
     sessionStorage.removeItem(TOKEN_KEY);
+    setToken(null);
     setUser(null);
     setSessionError("");
   }
@@ -69,13 +77,14 @@ export function AuthProvider({ children }) {
   const value = useMemo(
     () => ({
       user,
+      token,
       isSessionLoading,
       sessionError,
       clearSessionError: () => setSessionError(""),
       login,
       logout,
     }),
-    [user, isSessionLoading, sessionError]
+    [user, token, isSessionLoading, sessionError]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

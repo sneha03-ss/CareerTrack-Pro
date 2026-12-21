@@ -47,6 +47,9 @@ const studentProfileSchema = new mongoose.Schema(
       unique: true,
       index: true,
     },
+    phone: { type: String, trim: true, maxlength: 32 },
+    location: { type: String, trim: true, maxlength: 120 },
+    resumeUrl: { type: String, trim: true, maxlength: 2048 },
     education: {
       institution: { type: String, trim: true, maxlength: 160 },
       degree: { type: String, trim: true, maxlength: 120 },
