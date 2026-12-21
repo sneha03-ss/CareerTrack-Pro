@@ -8,6 +8,12 @@ const userSchema = new mongoose.Schema(
       trim: true,
       maxlength: 100,
     },
+    username: {
+      type: String,
+      trim: true,
+      minlength: 1,
+      maxlength: 40,
+    },
     email: {
       type: String,
       required: true,
@@ -29,6 +35,15 @@ const userSchema = new mongoose.Schema(
     },
   },
   { timestamps: true }
+);
+
+userSchema.index(
+  { username: 1 },
+  {
+    name: "username_string_unique",
+    unique: true,
+    partialFilterExpression: { username: { $type: "string" } },
+  }
 );
 
 const User = mongoose.models.User || mongoose.model("User", userSchema);
