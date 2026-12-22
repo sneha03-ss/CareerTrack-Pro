@@ -3,6 +3,7 @@ import { AuthApiError, registerAccount } from "./authApi.js";
 import { useAuth } from "./AuthContext.jsx";
 import StudentDashboard from "./components/StudentDashboard.jsx";
 import StudentProfileForm from "./components/StudentProfileForm.jsx";
+import RecruiterDashboard from "./components/RecruiterDashboard.jsx";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -190,25 +191,9 @@ function RegistrationForm({ onSwitch }) {
 function AuthenticatedView() {
   const { user, token, logout } = useAuth();
   const [studentView, setStudentView] = useState("dashboard");
-  const initials = user.name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
 
   if (user.role !== "student") {
-    return (
-      <main className="authenticated-shell">
-        <header className="topbar">
-          <Brand />
-          <button className="logout-button" type="button" onClick={logout}>Log out</button>
-        </header>
-        <section className="account-card">
-          <div className="avatar">{initials}</div>
-          <p className="eyebrow">Authenticated session</p>
-          <h1>Welcome, {user.name}</h1>
-          <p>{user.email}</p>
-          <span className="role-badge">{user.role}</span>
-          <p className="muted-note">The student dashboard is not available for this account.</p>
-        </section>
-      </main>
-    );
+    return <RecruiterDashboard token={token} onLogout={logout} />;
   }
 
   return (

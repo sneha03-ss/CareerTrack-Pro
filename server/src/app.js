@@ -3,6 +3,7 @@ import cors from "cors";
 import authRoutes from "./routes/authRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
+import recruiterRoutes from "./routes/recruiterRoutes.js";
 import {
   errorHandler,
   notFoundHandler,
@@ -16,6 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/auth", authRoutes);
 app.use("/api/student", studentRoutes);
+app.use("/api/recruiter", recruiterRoutes);
 app.use("/api/health", healthRoutes);
 
 app.use(notFoundHandler);
