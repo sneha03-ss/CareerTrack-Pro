@@ -222,4 +222,66 @@ GitHub: https://github.com/sneha03-ss/CareerTrack-Pro
 
 ---
 
+## Application Screenshots
+
+The following screenshots demonstrate the main workflows and interfaces of CareerTrack Pro.
+
+### 1. Authentication
+
+**Create Account**
+
+![Create Account](screenshots/create%20account%20page%20screenshot.png)
+
+**Sign In**
+
+![Sign In](screenshots/sign%20in%20page%20screenshot.png)
+
+### 2. Student Dashboard and Profile
+
+**Student Overview**
+
+![Student Overview](screenshots/student%20account%20overview.png)
+
+**Student Profile**
+
+![Student Profile](screenshots/student%20account%20profile.png)
+
+**Student Profile Details**
+
+![Student Profile Details](screenshots/student%20account%20profile1.png)
+
+**Additional Profile Details**
+
+![Additional Profile Details](screenshots/student%20account%20profile2.png)
+
+### 3. Student Opportunities and Applications
+
+**Browse Opportunities**
+
+![Student Opportunities](screenshots/student%20acc%20opportunities.png)
+
+**My Applications**
+
+![Student Applications](screenshots/student%20account%20applications.png)
+
+### 4. Recruiter Dashboard
+
+**Recruiter Overview**
+
+![Recruiter Overview](screenshots/recruiter%20account%20overview.png)
+
+**Company Profile**
+
+![Company Profile](screenshots/recuiter%20account%20company%20profile.png)
+
+### 5. Recruiter Opportunity Management
+
+**Manage Opportunities**
+
+![Recruiter Opportunities](screenshots/recruiter%20account%20opportunities.png)
+
+**Applicants**
+
+![Recruiter Applicants](screenshots/recuriter%20account%20applicants.png)
+
 **CareerTrack Pro — Built as a full-stack MERN development project.**
