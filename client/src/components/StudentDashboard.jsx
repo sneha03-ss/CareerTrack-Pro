@@ -14,7 +14,12 @@ function ApiError({ message, onRetry }) {
   );
 }
 
-export default function StudentDashboard({ token, user, onEditProfile }) {
+export default function StudentDashboard({
+  token,
+  user,
+  onEditProfile,
+  onBrowseOpportunities,
+}) {
   const [dashboard, setDashboard] = useState(null);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -52,9 +57,16 @@ export default function StudentDashboard({ token, user, onEditProfile }) {
           <h1>Welcome back, {user.name.split(" ")[0]}</h1>
           <p>Your next career step starts with a strong profile.</p>
         </div>
-        <button className="primary-button compact-button" type="button" onClick={onEditProfile}>
-          Edit profile
-        </button>
+        <div className="student-welcome-actions">
+          <button className="secondary-button compact-button" type="button"
+            onClick={onEditProfile}>
+            Edit profile
+          </button>
+          <button className="primary-button compact-button" type="button"
+            onClick={onBrowseOpportunities}>
+            Browse opportunities
+          </button>
+        </div>
       </section>
 
       <section className="student-stat-grid" aria-label="Career overview">

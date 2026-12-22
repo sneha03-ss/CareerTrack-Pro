@@ -278,3 +278,64 @@ button { cursor: pointer; }
   .recruiter-opportunity-actions { justify-content:flex-start; }
   .application-status-control { flex-basis:auto; }
 }
+
+.student-welcome-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.opportunity-filter-form {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  align-items:end; gap:14px; margin-bottom:18px;
+}
+.opportunity-filter-form input {
+  width:100%; height:46px; padding:0 12px; border:1px solid #dbe2ec;
+  border-radius:9px; outline:none; background:#fff; color:#17213a;
+}
+.opportunity-filter-form input:focus {
+  border-color:#4d78e8; box-shadow:0 0 0 3px rgba(77,120,232,.11);
+}
+.opportunity-results { display:grid; gap:14px; }
+.opportunity-result { display:flex; justify-content:space-between; align-items:center; gap:24px; }
+.opportunity-result h2 { margin:0 0 7px; color:#17213a; font-size:1.12rem; }
+.opportunity-result-main > p:not(.eyebrow) { margin:0; color:#718096; font-size:.84rem; }
+.opportunity-result-main .eyebrow { margin-bottom:7px; }
+.opportunity-result-action { display:grid; justify-items:end; gap:10px; flex-shrink:0; }
+.opportunity-result-action .secondary-button { width:auto; min-width:130px; padding:0 16px; }
+.opportunity-deadline,.application-already-submitted { color:#718096; font-size:.78rem; }
+.application-already-submitted { color:#2d7755; font-weight:750; }
+.opportunity-detail { position:relative; }
+.opportunity-back { margin-bottom:24px; }
+.opportunity-detail > h2 { margin:0; color:#142449; font-size:clamp(1.7rem,3vw,2.4rem); }
+.opportunity-company { color:#718096; margin:9px 0 26px; }
+.opportunity-detail-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:22px; padding:22px 0; border-top:1px solid #edf0f5; }
+.opportunity-detail-grid h3,.application-confirmation h3 { margin:0 0 10px; color:#24324c; font-size:.98rem; }
+.opportunity-description,.opportunity-detail-grid p { margin:0; color:#657188; font-size:.88rem; line-height:1.7; white-space:pre-wrap; }
+.opportunity-skill-list,.opportunity-facts { margin:0; padding-left:19px; color:#657188; font-size:.86rem; line-height:1.8; }
+.opportunity-compensation { color:#657188; font-size:.86rem; }
+.application-confirmation { margin-top:20px; padding:20px; border:1px solid #dce5f6; border-radius:12px; background:#f7f9ff; }
+.application-confirmation p { color:#657188; line-height:1.6; }
+.application-confirmation .profile-form-actions button { width:auto; min-width:160px; }
+.opportunity-empty { text-align:center; padding:44px 24px; }
+.opportunity-empty h2 { margin:0 0 8px; color:#17213a; }
+.opportunity-empty p { color:#718096; }
+.my-applications-list { padding:8px 24px; }
+.my-application-row { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 0; border-bottom:1px solid #edf0f5; }
+.my-application-row:last-child { border-bottom:0; }
+.my-application-row h2 { margin:0 0 6px; color:#24324c; font-size:1rem; }
+.my-application-row p { margin:0 0 5px; color:#718096; font-size:.84rem; }
+.my-application-row small { color:#8994a5; }
+.student-application-status { padding:7px 11px; border-radius:99px; background:#edf2ff; color:#3e66c7; font-size:.76rem; font-weight:800; white-space:nowrap; }
+@media (max-width:760px) {
+  .opportunity-filter-form { grid-template-columns:1fr 1fr; }
+  .opportunity-filter-form > button { width:100%; }
+  .opportunity-result { align-items:flex-start; flex-direction:column; }
+  .opportunity-result-action { width:100%; justify-items:start; }
+}
+@media (max-width:520px) {
+  .student-welcome-actions { width:100%; }
+  .student-welcome-actions button { flex:1; }
+  .opportunity-filter-form { grid-template-columns:1fr; }
+  .opportunity-detail { padding:18px; }
+  .opportunity-detail-grid { grid-template-columns:1fr; }
+  .application-confirmation .profile-form-actions { flex-direction:column-reverse; }
+  .application-confirmation .profile-form-actions button { width:100%; }
+  .my-applications-list { padding:8px 18px; }
+  .my-application-row { align-items:flex-start; flex-direction:column; }
+}

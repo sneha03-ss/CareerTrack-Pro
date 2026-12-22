@@ -50,3 +50,35 @@ export function updateStudentProfile(token, profile) {
 export function getStudentDashboard(token) {
   return request("/api/student/dashboard", token);
 }
+
+export function getStudentOpportunities(token, filters = {}) {
+  const search = new URLSearchParams();
+  for (const field of ["title", "location", "skill"]) {
+    const value = filters[field]?.trim();
+    if (value) search.set(field, value);
+  }
+  const query = search.toString();
+  return request(
+    `/api/student/opportunities${query ? `?${query}` : ""}`,
+    token
+  );
+}
+
+export function getStudentOpportunity(token, opportunityId) {
+  return request(
+    `/api/student/opportunities/${encodeURIComponent(opportunityId)}`,
+    token
+  );
+}
+
+export function applyToStudentOpportunity(token, opportunityId) {
+  return request(
+    `/api/student/opportunities/${encodeURIComponent(opportunityId)}/applications`,
+    token,
+    { method: "POST" }
+  );
+}
+
+export function getStudentApplications(token) {
+  return request("/api/student/applications", token);
+}

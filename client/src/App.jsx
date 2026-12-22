@@ -4,6 +4,8 @@ import { useAuth } from "./AuthContext.jsx";
 import StudentDashboard from "./components/StudentDashboard.jsx";
 import StudentProfileForm from "./components/StudentProfileForm.jsx";
 import RecruiterDashboard from "./components/RecruiterDashboard.jsx";
+import StudentOpportunityBrowser from "./components/StudentOpportunityBrowser.jsx";
+import StudentApplications from "./components/StudentApplications.jsx";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -203,6 +205,10 @@ function AuthenticatedView() {
         <nav className="student-nav" aria-label="Student navigation">
           <button type="button" className={studentView === "dashboard" ? "active" : ""}
             onClick={() => setStudentView("dashboard")}>Overview</button>
+          <button type="button" className={studentView === "opportunities" ? "active" : ""}
+            onClick={() => setStudentView("opportunities")}>Opportunities</button>
+          <button type="button" className={studentView === "applications" ? "active" : ""}
+            onClick={() => setStudentView("applications")}>My applications</button>
           <button type="button" className={studentView === "profile" ? "active" : ""}
             onClick={() => setStudentView("profile")}>My profile</button>
         </nav>
@@ -213,12 +219,20 @@ function AuthenticatedView() {
           token={token}
           user={user}
           onEditProfile={() => setStudentView("profile")}
+          onBrowseOpportunities={() => setStudentView("opportunities")}
         />
-      ) : (
+      ) : studentView === "profile" ? (
         <StudentProfileForm
           token={token}
           user={user}
           onBack={() => setStudentView("dashboard")}
+        />
+      ) : studentView === "opportunities" ? (
+        <StudentOpportunityBrowser token={token} />
+      ) : (
+        <StudentApplications
+          token={token}
+          onBrowseOpportunities={() => setStudentView("opportunities")}
         />
       )}
     </main>
