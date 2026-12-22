@@ -143,6 +143,7 @@ export function createRecruiterController({
 
         const patchValidationError = validateOpportunity(req.body, {
           partial: true,
+          validateActiveDeadline: false,
         });
         if (patchValidationError) {
           return res.status(400).json({

@@ -209,7 +209,10 @@ function validateEligibility(value) {
   return true;
 }
 
-export function validateOpportunity(input, { partial = false } = {}) {
+export function validateOpportunity(
+  input,
+  { partial = false, validateActiveDeadline = true } = {}
+) {
   if (!isPlainObject(input)) return "An opportunity object is required.";
   const fields = Object.keys(input);
   if (!fields.length) return "At least one opportunity field is required.";
@@ -259,6 +262,7 @@ export function validateOpportunity(input, { partial = false } = {}) {
     return "Status must be draft, active, or closed.";
   }
   if (
+    validateActiveDeadline &&
     input.status === "active" &&
     (!input.applicationDeadline ||
       Date.parse(input.applicationDeadline) <= Date.now())

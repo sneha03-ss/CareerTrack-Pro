@@ -185,6 +185,88 @@ test("opportunity updates are owner-scoped and allow closing", async () => {
   assert.deepEqual(update[2].$set, { status: "closed" });
 });
 
+test("publishing a draft checks its saved deadline against the effective opportunity", async () => {
+  const futureApi = createRecruiterApi();
+  const futureResponse = await fetch(
+    `${await futureApi.url}/opportunities/${opportunityId}`,
+    {
+      method: "PATCH",
+      headers: {
+        authorization: "Bearer recruiter",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ status: "active" }),
+    }
+  );
+  assert.equal(futureResponse.status, 200);
+  const futureUpdate = futureApi.calls.find(
+    ([name]) => name === "opportunity.findOneAndUpdate"
+  );
+  assert.deepEqual(futureUpdate[2].$set, { status: "active" });
+
+  const expiredApi = createRecruiterApi({
+    opportunityOverrides: {
+      applicationDeadline: new Date(Date.now() - 86400000),
+    },
+  });
+  const expiredResponse = await fetch(
+    `${await expiredApi.url}/opportunities/${opportunityId}`,
+    {
+      method: "PATCH",
+      headers: {
+        authorization: "Bearer recruiter",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({ status: "active" }),
+    }
+  );
+  assert.equal(expiredResponse.status, 400);
+  assert.equal(
+    expiredApi.calls.some(([name]) => name === "opportunity.findOneAndUpdate"),
+    false
+  );
+});
+
+test("active opportunity creation requires a future deadline", async () => {
+  const headers = {
+    authorization: "Bearer recruiter",
+    "content-type": "application/json",
+  };
+  const missingApi = createRecruiterApi();
+  const missingResponse = await fetch(
+    `${await missingApi.url}/opportunities`,
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ ...validOpportunity, status: "active" }),
+    }
+  );
+  assert.equal(missingResponse.status, 400);
+  assert.equal(
+    missingApi.calls.some(([name]) => name === "opportunity.create"),
+    false
+  );
+
+  const futureApi = createRecruiterApi();
+  const futureResponse = await fetch(
+    `${await futureApi.url}/opportunities`,
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        ...validOpportunity,
+        status: "active",
+        applicationDeadline: new Date(Date.now() + 86400000).toISOString(),
+      }),
+    }
+  );
+  assert.equal(futureResponse.status, 201);
+  const createCall = futureApi.calls.find(
+    ([name]) => name === "opportunity.create"
+  );
+  assert.equal(createCall[1].status, "active");
+});
+
 test("active opportunities with expired or missing deadlines reject unrelated partial updates", async () => {
   const expiredApi = createRecruiterApi({
     opportunityOverrides: {
