@@ -169,16 +169,44 @@ npm run build:client
 
 ## Development with Code0
 
-Code0 was used as an AI-assisted development tool during the project.
+Code0 was used as an AI-assisted development tool throughout the development of CareerTrack Pro. It helped with implementation planning, code generation, debugging and reviewing different parts of the application.
 
-Development activities included:
-- Establishing the MERN project structure and backend foundation.
-- Implementing authentication, password security and role-based access.
-- Developing student profile and dashboard functionality.
-- Building recruiter company and opportunity management features.
-- Reviewing validation, testing and error-handling behaviour.
+### Development Activities
 
-Implementation changes were reviewed and verified through automated tests, syntax checks, production builds and manual application checks where performed.
+**1. MERN Project Setup**
+- Used Code0 to plan and establish the React frontend, Express backend and MongoDB connection.
+- Helped organise the application into separate client and server directories.
+- Independently verified the backend health endpoint and database connection.
+
+**2. Authentication and Database Implementation**
+- Used Code0 to implement registration, login, JWT authentication and password hashing.
+- Helped create database models and role-based authorization for students and recruiters.
+- Reviewed the authentication flow and tested student and recruiter registration and login.
+
+**3. Student Dashboard and Profile Management**
+- Used Code0 to develop student dashboard APIs and profile management functionality.
+- Helped implement profile validation and student-specific data access.
+- Independently tested profile updates, refresh persistence and role restrictions.
+
+**4. Recruiter Dashboard and Opportunity Management**
+- Used Code0 to implement recruiter company profiles, opportunity management and applicant-related APIs.
+- Reviewed ownership checks and role-based access restrictions.
+- Added regression tests for partial opportunity updates, validation and recruiter-specific access.
+
+**5. Testing, Debugging and Code Review**
+- Used Code0 to review implementation issues, improve partial-update validation and add regression tests.
+- Verified the application using backend automated tests, server syntax checks and frontend production builds.
+- Final verification recorded 50 passing backend tests, successful syntax checks and a successful frontend build.
+
+### Independent Verification
+
+Code0 assisted with implementation, but the development work was not accepted without verification. I reviewed the generated changes, ran the available tests and build commands, and manually checked the student authentication and profile workflows.
+
+The recruiter dashboard implementation was covered by automated tests and still required further end-to-end browser verification at the time of documentation.
+
+### Outcome
+
+Code0 helped accelerate development and debugging while providing an opportunity to understand full-stack application structure, REST APIs, authentication, database models, validation and testing.
 
 ## Limitations and Future Improvements
 
