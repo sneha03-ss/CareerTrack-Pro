@@ -4,6 +4,25 @@
 
 CareerTrack Pro is a MERN-stack career opportunity and readiness platform designed to connect students and recruiters through a role-based system. Students can manage their career profiles and track their opportunities, while recruiters can manage company information, publish opportunities and review applicants.
 
+
+## Problem Identification & Solution Approach
+
+Existing platforms such as LinkedIn and Internshala already provide career and recruitment services. However, CareerTrack Pro was developed as a simplified, student-focused platform that brings essential student and recruiter workflows together in one place.
+
+### The Problem
+
+Students often use different platforms to manage their career profiles, discover relevant opportunities, and track job or internship applications. Recruiters also need convenient ways to publish opportunities, review applicants, and manage applications.
+
+### Our Solution
+
+CareerTrack Pro brings these basic workflows together in one platform using the MERN stack.
+
+- **For Students:** Create and maintain profiles, explore career opportunities, view rule-based skill match scores, apply for opportunities, and track application statuses.
+- **For Recruiters:** Manage company profiles, publish and manage opportunities, view applicants, and update application statuses.
+
+The objective of this project is to develop a functional, student-focused career platform while demonstrating practical implementation of full-stack web development concepts.
+
+
 ## Key Features
 
 ### Student Module
