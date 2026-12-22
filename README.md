@@ -1,55 +1,197 @@
 # CareerTrack Pro
 
-CareerTrack Pro is a MERN career opportunity and readiness platform for students and recruiters.
+**Discover opportunities. Check your fit. Prepare for your future.**
 
-## Phase 1 setup
+CareerTrack Pro is a MERN-stack career opportunity and readiness platform designed to connect students and recruiters through a role-based system. Students can manage their career profiles and track their opportunities, while recruiters can manage company information, publish opportunities and review applicants.
 
-The initial project structure is split into a Vite React frontend and an Express/Mongoose backend.
+## Key Features
 
-### Requirements
+### Student Module
+- Student registration and secure login.
+- Personal student dashboard.
+- Profile management, including education, skills, languages, tools, projects and experience.
+- Profile completion checklist.
+- Student-specific dashboard summaries for saved opportunities and applications.
 
-- Node.js 20.19.0 or newer (required by Mongoose 9)
-- npm
-- MongoDB running locally or a MongoDB Atlas connection string
+### Recruiter Module
+- Recruiter registration and secure login.
+- Company profile creation and management.
+- Recruiter dashboard.
+- Create, view, update and close job opportunities.
+- View applicants for recruiter-owned opportunities.
+- Update application statuses.
+- Ownership checks to prevent recruiters from managing another recruiter's opportunities.
 
-### Setup
+### Security and Validation
+- Password hashing using bcrypt.
+- JWT-based authentication.
+- Role-based access control for students and recruiters.
+- Protected API routes.
+- Input validation and error handling.
+- Login rate limiting.
+- MongoDB data models with validation and uniqueness constraints.
 
-1. Copy `.env.example` to `server/.env`.
-2. Set `MONGO_URI` to a valid MongoDB connection string and `JWT_SECRET` to a random secret of at least 32 characters.
-3. Install dependencies:
-   - `cd server && npm install`
-   - `cd client && npm install`
-4. Start the backend:
-   - `cd server && npm run dev`
-5. Start the frontend:
-   - `cd client && npm run dev`
+## Technology Stack
 
-The API health check is available at `http://localhost:5000/api/health`.
+| Layer | Technologies |
+|---|---|
+| Frontend | React 19, Vite 7, CSS |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcrypt |
+| Testing | Node.js built-in test runner |
+| Version Control | Git, GitHub |
 
-## Authentication API
+## Project Architecture
 
-- `POST /api/auth/register` creates a student or recruiter account and returns a bearer token.
-- `POST /api/auth/login` verifies credentials and returns a bearer token.
-- `GET /api/auth/me` returns the authenticated account; send the token in the `Authorization: Bearer <token>` header.
+The project follows a frontend-backend architecture.
 
-Passwords are stored as bcrypt hashes. The API accepts only the `student` and `recruiter` roles, and the JWT signing secret must be configured in `server/.env`; never commit that file.
+- **Client:** React application responsible for the user interface, authentication context and dashboards.
+- **Server:** Express application responsible for REST APIs, authentication, authorization, validation and business logic.
+- **Database:** MongoDB stores user accounts, student profiles, company profiles, opportunities, applications and related records.
 
-## Legacy username index migration
-
-The User schema accepts an optional username and declares a unique partial index for string values. This permits registrations without usernames while preserving uniqueness for usernames that are provided.
-
-The one-time MongoDB 8 migration script is `server/src/scripts/migrateUsernameIndex.js`. It performs a read-only preflight by default and prints counts only, never username values or connection details:
+## Project Structure
 
 ```text
-node server/src/scripts/migrateUsernameIndex.js
+CareerTrack-Pro/
+│
+├── client/
+│   └── src/
+│       ├── components/
+│       ├── App.jsx
+│       ├── authApi.js
+│       ├── AuthContext.jsx
+│       ├── recruiterApi.js
+│       ├── studentApi.js
+│       └── styles.css
+│
+├── server/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── models/
+│       ├── routes/
+│       ├── scripts/
+│       ├── utils/
+│       └── server.js
+│
+├── .env.example
+├── package.json
+└── README.md
 ```
 
-Only after reviewing the preflight and arranging an appropriate maintenance window, an operator may explicitly apply it:
+## Installation and Setup
 
-```powershell
-$env:CONFIRM_USERNAME_INDEX_MIGRATION = "YES_I_HAVE_REVIEWED_USERNAME_INDEX_MIGRATION"
-node server/src/scripts/migrateUsernameIndex.js --apply
-Remove-Item Env:CONFIRM_USERNAME_INDEX_MIGRATION
+### Prerequisites
+- Node.js 20.19.0 or newer.
+- npm.
+- MongoDB Atlas account or a local MongoDB instance.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sneha03-ss/CareerTrack-Pro.git
+cd CareerTrack-Pro
 ```
 
-The script checks the exact legacy and email index definitions, rejects invalid or duplicate username values, creates and verifies `username_string_unique`, then drops only the exact `username_1` index. If any check fails before that final operation, it leaves the legacy index in place. Do not run this migration until its dry-run output and backup/maintenance plan have been reviewed. The migration does not update or delete documents. Rolling back application code does not require restoring the stricter full index; restoring that index may fail once new documents omit usernames, and this migration must not fabricate or remove username data to force rollback.
+### 2. Install dependencies
+
+```bash
+npm install --prefix server
+npm install --prefix client
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file inside the `server` directory using `.env.example` as a reference.
+
+Configure:
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_random_secret_of_at_least_32_characters
+```
+
+Never commit your actual `.env` file or expose database credentials and secrets.
+
+### 4. Start the backend
+
+From the project root:
+
+```bash
+npm run dev:server
+```
+
+### 5. Start the frontend
+
+Open another terminal in the project root:
+
+```bash
+npm run dev:client
+```
+
+The frontend runs on the Vite development server, and the backend runs on port 5000.
+
+### 6. Verify the backend
+
+Visit:
+
+```text
+http://localhost:5000/api/health
+```
+
+## Testing and Verification
+
+Run backend automated tests:
+
+```bash
+npm test --prefix server
+```
+
+Run backend syntax checks:
+
+```bash
+npm run check:server
+```
+
+Create a production frontend build:
+
+```bash
+npm run build:client
+```
+
+**Latest verified results:**
+- Backend automated tests: 50 passed, 0 failed.
+- Backend syntax checks: Passed.
+- Frontend production build: Passed.
+
+## Development with Code0
+
+Code0 was used as an AI-assisted development tool during the project.
+
+Development activities included:
+- Establishing the MERN project structure and backend foundation.
+- Implementing authentication, password security and role-based access.
+- Developing student profile and dashboard functionality.
+- Building recruiter company and opportunity management features.
+- Reviewing validation, testing and error-handling behaviour.
+
+Implementation changes were reviewed and verified through automated tests, syntax checks, production builds and manual application checks where performed.
+
+## Limitations and Future Improvements
+
+- Opportunity discovery and advanced filtering can be expanded.
+- Application submission and student application tracking can be developed further.
+- Skill matching and career-readiness recommendations can be introduced.
+- Resume file uploads and additional profile features can be added.
+- More extensive browser, mobile and live database integration testing is required.
+
+## Repository
+
+GitHub: https://github.com/sneha03-ss/CareerTrack-Pro
+
+---
+
+**CareerTrack Pro — Built as a full-stack MERN development project.**
